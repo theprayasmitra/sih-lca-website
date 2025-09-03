@@ -25,11 +25,12 @@ export function Header() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/" className="flex items-center gap-2" onClick={closeMobileMenu}>
-            <div className="p-2 bg-gradient-primary rounded-lg">
-              <Recycle className="h-6 w-6 text-primary-foreground" />
-            </div>
+            <img 
+                src="/public/icon.png"  
+                className="h-8 w-8"
+              />
             <div>
-              <h1 className="text-lg font-bold text-foreground">CircularLCA</h1>
+              <h1 className="text-lg font-bold text-foreground">MINERVA</h1>
               <p className="text-xs text-muted-foreground">AI-Driven Sustainability</p>
             </div>
           </Link>
