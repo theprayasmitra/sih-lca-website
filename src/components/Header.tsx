@@ -96,6 +96,17 @@ export function Header() {
   >
     Standards
   </Link>
+  <Link 
+  to="/compliance" 
+  className={`transition-smooth ${
+    isActive('/compliance') 
+      ? 'text-foreground font-medium' 
+      : 'text-muted-foreground hover:text-foreground'
+  }`}
+>
+  Compliance
+</Link>
+
         </nav>
 
         <div className="flex items-center gap-2">
@@ -162,6 +173,17 @@ export function Header() {
             >
               Reports
             </Link>
+            <Link
+  to="/compliance"
+  className={`${
+    location.pathname === "/compliance"
+      ? "text-primary font-semibold"
+      : "text-muted-foreground"
+  } hover:text-foreground transition-colors`}
+>
+  Compliance
+</Link>
+
           </nav>
         </div>
       )}
