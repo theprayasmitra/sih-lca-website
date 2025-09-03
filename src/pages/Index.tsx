@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, Lightbulb, Settings, FileText } from "lucide-react";
+import { ArrowRight, BarChart3, Lightbulb, Settings, FileText, BookOpen } from "lucide-react";
 
 const Index = () => {
   return (
@@ -24,7 +24,7 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
               <Card className="group hover:shadow-lg transition-all duration-300">
                 <CardHeader className="text-center">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -97,6 +97,26 @@ const Index = () => {
                 </CardHeader>
                 <CardContent className="text-center">
                   <Link to="/reports">
+                    <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
+                      Learn More
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+
+              <Card className="group hover:shadow-lg transition-all duration-300">
+                <CardHeader className="text-center">
+                  <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <BookOpen className="h-6 w-6 text-primary" />
+                  </div>
+                  <CardTitle>Standards</CardTitle>
+                  <CardDescription>
+                    Access industry standards and compliance guidelines
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <Link to="/standards">
                     <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
                       Learn More
                       <ArrowRight className="h-4 w-4 ml-2" />
