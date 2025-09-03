@@ -28,13 +28,13 @@ export function Header() {
 
             {/* For icon to change when switched from dark mode to light mode and vie versa */}
             <img 
-              src="/public/icon-dark.png" 
+              src="/icon-dark.png" 
               alt="Icon White" 
               className="h-6 w-6 hidden dark:block"
             />
 
             <img 
-              src="/public/icon-white.png" 
+              src="/icon-white.png" 
               alt="Icon Dark" 
               className="h-6 w-6 dark:hidden"
             />
