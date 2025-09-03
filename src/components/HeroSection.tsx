@@ -5,15 +5,12 @@ import heroImage from "@/assets/hero-image.jpg";
 
 export function HeroSection() {
   return (
-    <section className="pt-24 pb-16 px-4 relative">
-      {/* Semi-transparent overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-transparent pointer-events-none"></div>
-      
-      <div className="container mx-auto max-w-7xl relative z-10">
+    <section className="pt-24 pb-16 px-4">
+      <div className="container mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
-              <Badge variant="secondary" className="w-fit bg-background/80 backdrop-blur-sm">
+              <Badge variant="secondary" className="w-fit">
                 <Sparkles className="h-3 w-3 mr-1" />
                 AI-Powered LCA Platform
               </Badge>
@@ -43,15 +40,15 @@ export function HeroSection() {
             </div>
 
             <div className="grid grid-cols-3 gap-6 pt-8">
-              <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur-sm border border-border/30">
+              <div className="text-center">
                 <div className="text-2xl font-bold text-primary">95%</div>
                 <div className="text-sm text-muted-foreground">Data Accuracy</div>
               </div>
-              <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur-sm border border-border/30">
+              <div className="text-center">
                 <div className="text-2xl font-bold text-secondary">40%</div>
                 <div className="text-sm text-muted-foreground">Time Savings</div>
               </div>
-              <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur-sm border border-border/30">
+              <div className="text-center">
                 <div className="text-2xl font-bold text-accent">25%</div>
                 <div className="text-sm text-muted-foreground">Impact Reduction</div>
               </div>
