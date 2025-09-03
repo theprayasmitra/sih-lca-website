@@ -26,9 +26,17 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link to="/" className="flex items-center gap-2" onClick={closeMobileMenu}>
             <img 
-                src="/public/icon.png"  
-                className="h-8 w-8"
-              />
+              src="/public/icon-dark.png" 
+              alt="Icon White" 
+              className="h-6 w-6 hidden dark:block"
+            />
+
+            {/* Dark icon (shown in light mode) */}
+            <img 
+              src="/public/icon-white.png" 
+              alt="Icon Dark" 
+              className="h-6 w-6 dark:hidden"
+            />
             <div>
               <h1 className="text-lg font-bold text-foreground">MINERVA</h1>
               <p className="text-xs text-muted-foreground">AI-Driven Sustainability</p>
