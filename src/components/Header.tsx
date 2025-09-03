@@ -86,6 +86,16 @@ export function Header() {
           >
             Reports
           </Link>
+           <Link 
+    to="/standards" 
+    className={`transition-smooth ${
+      isActive('/standards') 
+        ? 'text-foreground font-medium' 
+        : 'text-muted-foreground hover:text-foreground'
+    }`}
+  >
+    Standards
+  </Link>
         </nav>
 
         <div className="flex items-center gap-2">

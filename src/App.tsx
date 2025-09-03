@@ -1,14 +1,17 @@
+import { Header } from "./components/Header";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+
 import Index from "./pages/Index";
 import Features from "./pages/Features";
 import Process from "./pages/Process";
 import Insights from "./pages/Insights";
 import Reports from "./pages/Reports";
+import Standards from "./pages/Standards"; 
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,13 +23,14 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+         <Header />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/features" element={<Features />} />
             <Route path="/process" element={<Process />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/reports" element={<Reports />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="/standards" element={<Standards />} /> 
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
