@@ -25,13 +25,14 @@ export function Header() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/" className="flex items-center gap-2" onClick={closeMobileMenu}>
+
+            {/* For icon to change when switched from dark mode to light mode and vie versa */}
             <img 
               src="/public/icon-dark.png" 
               alt="Icon White" 
               className="h-6 w-6 hidden dark:block"
             />
 
-            {/* Dark icon (shown in light mode) */}
             <img 
               src="/public/icon-white.png" 
               alt="Icon Dark" 
