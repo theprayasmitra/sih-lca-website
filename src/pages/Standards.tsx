@@ -1,5 +1,6 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Footer } from "@/components/Footer";
 
 const standards = [
   {
@@ -56,31 +57,37 @@ const standards = [
 
 export default function Standards() {
   return (
-    <section className="py-20 px-4 bg-muted/30">
-      <div className="container mx-auto max-w-6xl">
-        {/* ✅ Breadcrumb */}
-        <Breadcrumb currentPage="Standards" />
+    <div className="min-h-screen bg-background">
+      <main className="pt-20">
+        <div className="container mx-auto px-4">
+          <Breadcrumb currentPage="Standards" />
+          
+          <section className="py-20 px-4 bg-muted/30">
+            <div className="max-w-6xl mx-auto">
+              <h1 className="text-3xl font-bold mb-8 text-center">
+                Government & International Standards for LCA in Mining & Metallurgy
+              </h1>
 
-        <h1 className="text-3xl font-bold mb-8 text-center">
-          Government & International Standards for LCA in Mining & Metallurgy
-        </h1>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {standards.map((standard, index) => (
-            <Card
-              key={index}
-              className="bg-background border shadow-sm hover:shadow-md transition"
-            >
-              <CardHeader>
-                <CardTitle>{standard.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">{standard.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {standards.map((standard, index) => (
+                  <Card
+                    key={index}
+                    className="bg-background border shadow-sm hover:shadow-md transition"
+                  >
+                    <CardHeader>
+                      <CardTitle>{standard.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground">{standard.description}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
-    </section>
+      </main>
+      <Footer />
+    </div>
   );
 }

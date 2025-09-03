@@ -9,7 +9,7 @@ export function Breadcrumb({ currentPage }: BreadcrumbProps) {
   const location = useLocation();
 
   return (
-    <nav className="flex items-center space-x-1 text-sm text-muted-foreground mb-8">
+    <nav className="flex items-center space-x-1 text-sm text-muted-foreground mb-5 mt-1 pt-1">
       <Link 
         to="/" 
         className="flex items-center hover:text-foreground transition-colors"
