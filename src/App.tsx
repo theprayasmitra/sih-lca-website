@@ -12,6 +12,7 @@ import Process from "./pages/Process";
 import Insights from "./pages/Insights";
 import Reports from "./pages/Reports";
 import Standards from "./pages/Standards"; 
+import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/insights" element={<Insights />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/standards" element={<Standards />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
