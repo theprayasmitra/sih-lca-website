@@ -1,6 +1,7 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ExternalLink } from "lucide-react";
+import { Footer } from "@/components/Footer"; // ✅ Import footer
 
 const standards = {
   International: [
@@ -75,57 +76,62 @@ const standards = {
 
 export default function Standards() {
   return (
-    <section className="pt-24 pb-20 px-4 bg-gradient-to-b from-muted/20 via-background to-muted/20">
-      <div className="container mx-auto max-w-6xl">
-        {/* Breadcrumb */}
-        <Breadcrumb currentPage="Standards" />
+    <>
+      <section className="pt-24 pb-20 px-4 bg-gradient-to-b from-muted/20 via-background to-muted/20">
+        <div className="container mx-auto max-w-6xl">
+          {/* Breadcrumb */}
+          <Breadcrumb currentPage="Standards" />
 
-        {/* Page Heading */}
-        <h1 className="text-3xl lg:text-4xl font-bold mb-4 text-center">
-          <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Government & International Standards
-          </span>
-        </h1>
-        <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-          Explore key benchmarks and policies shaping sustainable practices in
-          mining and metallurgy industries across the globe.
-        </p>
+          {/* Page Heading */}
+          <h1 className="text-3xl lg:text-4xl font-bold mb-4 text-center">
+            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Government & International Standards
+            </span>
+          </h1>
+          <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
+            Explore key benchmarks and policies shaping sustainable practices in
+            mining and metallurgy industries across the globe.
+          </p>
 
-        {/* Grouped Standards */}
-        <div className="space-y-16">
-          {Object.entries(standards).map(([region, items]) => (
-            <div key={region}>
-              <h2 className="text-2xl font-semibold mb-8 text-foreground border-b pb-2 border-border">
-                {region}
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {items.map((standard, index) => (
-                  <a
-                    key={index}
-                    href={standard.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Card className="h-full bg-background border shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                      <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          {standard.title}
-                          <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-muted-foreground leading-relaxed">
-                          {standard.description}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </a>
-                ))}
+          {/* Grouped Standards */}
+          <div className="space-y-16">
+            {Object.entries(standards).map(([region, items]) => (
+              <div key={region}>
+                <h2 className="text-2xl font-semibold mb-8 text-foreground border-b pb-2 border-border">
+                  {region}
+                </h2>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {items.map((standard, index) => (
+                    <a
+                      key={index}
+                      href={standard.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Card className="h-full bg-background border shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                        <CardHeader className="flex flex-row items-center justify-between">
+                          <CardTitle className="text-lg flex items-center gap-2">
+                            {standard.title}
+                            <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-muted-foreground leading-relaxed">
+                            {standard.description}
+                          </p>
+                        </CardContent>
+                      </Card>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* ✅ Footer added here */}
+      <Footer />
+    </>
   );
 }
