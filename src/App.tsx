@@ -13,8 +13,10 @@ import Insights from "./pages/Insights";
 import Reports from "./pages/Reports";
 import Standards from "./pages/Standards"; 
 import Dashboard from "./pages/Dashboard";
+import Compliance from "./pages/Compliance";
 import NotFound from "./pages/NotFound";
 
+import ChatBot from "./components/ChatBot"; 
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -24,7 +26,10 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          {/* Header */}
           <Header />
+
+          {/* Routes */}
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/features" element={<Features />} />
@@ -33,8 +38,12 @@ const App = () => (
             <Route path="/reports" element={<Reports />} />
             <Route path="/standards" element={<Standards />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/compliance" element={<Compliance />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+
+          {/* ChatBot visible on all pages */}
+          <ChatBot />
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>
