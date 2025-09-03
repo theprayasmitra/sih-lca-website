@@ -1,96 +1,108 @@
-import { Recycle, Mail, Linkedin, Twitter } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Recycle, Mail, Phone, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border">
+    <footer className="bg-muted/50 border-t border-border">
       <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-4 gap-8">
+          {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-gradient-primary rounded-lg">
-                <Recycle className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <div>
-                <h3 className="font-bold">CircularLCA</h3>
-                <p className="text-xs text-muted-foreground">AI-Driven Sustainability</p>
-              </div>
+              <Recycle className="h-6 w-6 text-primary" />
+              <h3 className="font-bold">Minerva</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Advancing circularity and sustainability in metallurgy and mining through intelligent life cycle assessment.
+              AI-driven sustainability platform for metallurgy and mining industries. 
+              Transform your operations with intelligent life cycle assessment.
             </p>
           </div>
 
+          {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-semibold">Platform</h4>
-            <div className="space-y-2">
-              <a href="#features" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                Features
-              </a>
-              <a href="#process" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                How it Works
-              </a>
-              <a href="#" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                API Documentation
-              </a>
-              <a href="#" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                Integrations
-              </a>
-            </div>
+            <h4 className="font-semibold">Quick Links</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/features" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Features
+                </Link>
+              </li>
+              <li>
+                <Link to="/process" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Process
+                </Link>
+              </li>
+              <li>
+                <Link to="/insights" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Insights
+                </Link>
+              </li>
+              <li>
+                <Link to="/reports" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Reports
+                </Link>
+              </li>
+            </ul>
           </div>
 
+          {/* Resources */}
           <div className="space-y-4">
             <h4 className="font-semibold">Resources</h4>
-            <div className="space-y-2">
-              <a href="#" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                Case Studies
-              </a>
-              <a href="#" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                White Papers
-              </a>
-              <a href="#" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                Blog
-              </a>
-              <a href="#" className="block text-sm text-muted-foreground hover:text-foreground transition-smooth">
-                Support Center
-              </a>
-            </div>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/standards" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Standards
+                </Link>
+              </li>
+              <li>
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Documentation
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  API Reference
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Support
+                </a>
+              </li>
+            </ul>
           </div>
 
+          {/* Contact Info */}
           <div className="space-y-4">
-            <h4 className="font-semibold">Connect</h4>
-            <div className="flex gap-2">
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <Mail className="h-4 w-4" />
-              </Button>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <Linkedin className="h-4 w-4" />
-              </Button>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <Twitter className="h-4 w-4" />
-              </Button>
-            </div>
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Get updates</p>
-              <Button variant="professional" size="sm">
-                Subscribe
-              </Button>
+            <h4 className="font-semibold">Contact</h4>
+            <div className="space-y-3 text-sm">
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-muted-foreground" />
+                <a href="mailto:info@minerva-app.com" className="text-muted-foreground hover:text-foreground transition-colors">
+                  info@minerva-app.com
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-muted-foreground" />
+                <a href="tel:+1234567890" className="text-muted-foreground hover:text-foreground transition-colors">
+                  +1 (234) 567-890
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-muted-foreground" />
+                <span className="text-muted-foreground">
+                  Innovation Hub, Tech District
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        {/* Bottom Bar */}
+        <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            © 2024 CircularLCA. All rights reserved.
+            © 2024 Minerva. All rights reserved.
           </p>
-          <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-smooth">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-smooth">
-              Terms of Service
-            </a>
-          </div>
         </div>
       </div>
     </footer>
