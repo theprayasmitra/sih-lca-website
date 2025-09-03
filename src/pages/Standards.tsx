@@ -75,7 +75,7 @@ const standards = {
 
 export default function Standards() {
   return (
-    <section className="pt-24 pb-20 px-4 bg-gradient-to-b from-muted/20 via-background to-muted/20">
+    <section className="pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-6xl">
         {/* Breadcrumb */}
         <Breadcrumb currentPage="Standards" />
