@@ -1,10 +1,6 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-<<<<<<< HEAD
-import { Footer } from "@/components/Footer";
-=======
 import { ExternalLink } from "lucide-react";
->>>>>>> 60c0564d9cdc69162a1c45a973e78f9dd1a1fc0c
 
 const standards = {
   International: [
@@ -79,36 +75,6 @@ const standards = {
 
 export default function Standards() {
   return (
-<<<<<<< HEAD
-    <div className="min-h-screen bg-background">
-      <main className="pt-20">
-        <div className="container mx-auto px-4">
-          <Breadcrumb currentPage="Standards" />
-          
-          <section className="py-20 px-4 bg-muted/30">
-            <div className="max-w-6xl mx-auto">
-              <h1 className="text-3xl font-bold mb-8 text-center">
-                Government & International Standards for LCA in Mining & Metallurgy
-              </h1>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {standards.map((standard, index) => (
-                  <Card
-                    key={index}
-                    className="bg-background border shadow-sm hover:shadow-md transition"
-                  >
-                    <CardHeader>
-                      <CardTitle>{standard.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground">{standard.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-=======
     <section className="pt-24 pb-20 px-4 bg-gradient-to-b from-muted/20 via-background to-muted/20">
       <div className="container mx-auto max-w-6xl">
         {/* Breadcrumb */}
@@ -158,10 +124,8 @@ export default function Standards() {
               </div>
             </div>
           ))}
->>>>>>> 60c0564d9cdc69162a1c45a973e78f9dd1a1fc0c
         </div>
-      </main>
-      <Footer />
-    </div>
+      </div>
+    </section>
   );
 }
