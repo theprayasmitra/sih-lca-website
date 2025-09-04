@@ -1,49 +1,52 @@
-import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
+import {
+  MainContainer,
+  ChatContainer,
+  MessageList,
+  Message,
+  MessageInput,
+} from "@chatscope/chat-ui-kit-react";
 import axios from "axios";
 
 export default function ChatBot() {
-  const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { sender: "bot", text: "Hello! Ask me about mining & metallurgy.", time: new Date() },
+    { message: "Hello! Ask me about mining & metallurgy.", sender: "ChatBot" },
   ]);
-  const [input, setInput] = useState("");
-  const apiKey = import.meta.env.VITE_soumik;
+  const [isOpen, setIsOpen] = useState(false);
+  const messageListRef = useRef(null);
 
-  const chatWindowRef = useRef(null);
-
+  // Auto-scroll to bottom on new messages
   useEffect(() => {
-    if (chatWindowRef.current) {
-      chatWindowRef.current.scrollTop = chatWindowRef.current.scrollHeight;
+    if (messageListRef.current) {
+      messageListRef.current.scrollTop = messageListRef.current.scrollHeight;
     }
   }, [messages]);
 
-  const handleSend = async () => {
+  const handleSend = async (input) => {
     if (!input.trim()) return;
 
-    const userMessage = { sender: "user", text: input, time: new Date() };
-    setMessages([...messages, userMessage]);
-    setInput("");
+    // Add user message
+    setMessages((prev) => [...prev, { message: input, sender: "User" }]);
 
     try {
-      const response = await axios.post(
-        "https://api.grok.com/v1/complete", 
-        { prompt: input, max_tokens: 150 },
-        {
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      // Call local Node.js proxy
+      const response = await axios.post("http://localhost:5000/chat", { message: input });
 
-      const botReply = response.data.choices?.[0]?.text || "Sorry, I didn't understand that.";
-      const botMessage = { sender: "bot", text: botReply, time: new Date() };
-      setMessages((prev) => [...prev, botMessage]);
+      console.log("Proxy API response:", response.data);
+
+      const botReply =
+        response.data.choices?.[0]?.message?.content ||
+        "Sorry, I didn’t understand that.";
+
+      // Add bot reply
+      setMessages((prev) => [...prev, { message: botReply, sender: "ChatBot" }]);
     } catch (error) {
-      const errorMsg = { sender: "bot", text: "Error contacting Grok API.", time: new Date() };
-      setMessages((prev) => [...prev, errorMsg]);
-      console.error(error);
+      console.error("ChatBot error:", error.response?.data || error.message);
+      setMessages((prev) => [
+        ...prev,
+        { message: "Error contacting Grok API.", sender: "ChatBot" },
+      ]);
     }
   };
 
@@ -51,63 +54,50 @@ export default function ChatBot() {
     <>
       {/* Floating Chat Icon */}
       <button
-        onClick={() => setOpen(!open)}
+        onClick={() => setIsOpen(!isOpen)}
         className="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-xl hover:bg-blue-700 transition-all z-[9999] flex items-center justify-center"
       >
-        {open ? <X size={24} /> : <MessageCircle size={24} />}
+        {isOpen ? "×" : "💬"}
       </button>
 
-      {/* Floating Chat Window */}
-      {open && (
-        <div
-          ref={chatWindowRef}
-          className="fixed bottom-20 right-6 w-80 h-96 bg-white border rounded-xl shadow-2xl flex flex-col z-[9999] overflow-hidden"
-        >
+      {/* Chat Window */}
+      {isOpen && (
+        <div className="fixed bottom-20 right-6 w-80 h-96 bg-white border rounded-xl shadow-2xl flex flex-col z-[9999] overflow-hidden">
           {/* Header */}
           <div className="bg-blue-600 text-white p-3 flex justify-between items-center font-semibold">
             AI ChatBot
-            <X size={20} className="cursor-pointer" onClick={() => setOpen(false)} />
+            <span className="cursor-pointer" onClick={() => setIsOpen(false)}>×</span>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 p-3 overflow-y-auto space-y-2 bg-gray-50 text-black">
+          <div
+            ref={messageListRef}
+            className="flex-1 p-3 overflow-y-auto space-y-2 bg-gray-50 text-black"
+          >
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
+                className={`flex flex-col ${msg.sender === "User" ? "items-end" : "items-start"}`}
               >
                 <div
                   className={`px-3 py-2 rounded-lg max-w-[75%] break-words ${
-                    msg.sender === "user"
+                    msg.sender === "User"
                       ? "bg-blue-300 text-black"
                       : "bg-gray-200 text-black"
                   }`}
                 >
-                  {msg.text}
+                  {msg.message}
                 </div>
-                <span className="text-xs text-gray-500 mt-1">
-                  {msg.time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                </span>
               </div>
             ))}
           </div>
 
           {/* Input Box */}
           <div className="p-3 border-t flex gap-2">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSend()}
+            <MessageInput
               placeholder="Type your message..."
-              className="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 text-black"
+              onSend={handleSend}
             />
-            <button
-              onClick={handleSend}
-              className="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-all"
-            >
-              Send
-            </button>
           </div>
         </div>
       )}
