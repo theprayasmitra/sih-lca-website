@@ -21,7 +21,7 @@ const sidebarItems: SidebarItem[] = [
     href: "/dashboard"
   },
   {
-    title: "ML Predictor",
+    title: "LCA Tool",
     icon: Calculator,
     href: "/dashboard/ml"
   }

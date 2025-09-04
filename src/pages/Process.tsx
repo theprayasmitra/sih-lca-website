@@ -6,10 +6,13 @@ const Process = () => {
   return (
     <div className="min-h-screen bg-background">
       <main className="pt-20">
-        <div className="container mx-auto px-4">
-          <Breadcrumb currentPage="Process" />
-        </div>
-        <ProcessSection />
+        <section className="pt-4 pb-20 px-4 bg-background">
+          <div className="container mx-auto max-w-6xl">
+            {/* Breadcrumb */}
+            <Breadcrumb currentPage="Process" />
+          </div>
+          <ProcessSection />
+        </section>
       </main>
       <Footer />
     </div>

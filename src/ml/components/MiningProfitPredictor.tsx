@@ -100,7 +100,6 @@ export function MiningProfitPredictor() {
   };
 
   const calculateSustainabilityScore = (data: MiningInputData): number => {
-    // Calculate sustainability score based on inputs
     let score = 100;
     
     // Reduce score for high environmental impact
@@ -195,10 +194,10 @@ export function MiningProfitPredictor() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calculator className="h-5 w-5" />
-            Mining Profit Predictor
+            Life Cycle Assessment Tool
           </CardTitle>
           <CardDescription>
-            Input your mining operation parameters to predict profitability and sustainability impact
+            Input your mining operation parameters to analyze environmental impact and sustainability metrics
           </CardDescription>
         </CardHeader>
         <CardContent>
