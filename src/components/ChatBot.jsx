@@ -8,11 +8,10 @@ export default function ChatBot() {
     { sender: "bot", text: "Hello! Ask me about mining & metallurgy.", time: new Date() },
   ]);
   const [input, setInput] = useState("");
-  const apiKey = import.meta.env.VITE_soumik; // Set in .env
+  const apiKey = import.meta.env.VITE_soumik;
 
   const chatWindowRef = useRef(null);
 
-  // Scroll to bottom when new messages arrive
   useEffect(() => {
     if (chatWindowRef.current) {
       chatWindowRef.current.scrollTop = chatWindowRef.current.scrollHeight;
@@ -28,7 +27,7 @@ export default function ChatBot() {
 
     try {
       const response = await axios.post(
-        "https://api.grok.com/v1/complete", // Replace with actual Grok API endpoint
+        "https://api.grok.com/v1/complete", 
         { prompt: input, max_tokens: 150 },
         {
           headers: {
