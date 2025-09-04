@@ -13,6 +13,7 @@ import Insights from "./pages/Insights";
 import Reports from "./pages/Reports";
 import Standards from "./pages/Standards"; 
 import Dashboard from "./pages/Dashboard";
+import MLPredictor from "./pages/MLPredictor";
 import Compliance from "./pages/Compliance";
 import NotFound from "./pages/NotFound";
 
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/reports" element={<Reports />} />
             <Route path="/standards" element={<Standards />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard/ml" element={<MLPredictor />} />
             <Route path="/compliance" element={<Compliance />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

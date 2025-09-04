@@ -2,10 +2,11 @@
 import { 
   LayoutDashboard, 
   Home,
-  AlertCircle
+  AlertCircle,
+  Calculator
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 interface SidebarItem {
   title: string;
@@ -18,6 +19,11 @@ const sidebarItems: SidebarItem[] = [
     title: "Overview",
     icon: LayoutDashboard,
     href: "/dashboard"
+  },
+  {
+    title: "ML Predictor",
+    icon: Calculator,
+    href: "/dashboard/ml"
   }
 ];
 
@@ -26,11 +32,20 @@ interface SidebarItemProps {
 }
 
 const SidebarItemComponent = ({ item }: SidebarItemProps) => {
+  const navigate = useNavigate();
+  
+  const handleClick = () => {
+    if (item.href) {
+      navigate(item.href);
+    }
+  };
+
   return (
     <Button
       variant="ghost"
       size="sm"
       className="w-full justify-start gap-2 h-7 sm:h-8 px-2 hover:bg-primary/10 hover:text-primary text-xs sm:text-sm"
+      onClick={handleClick}
     >
       <item.icon className="h-3 w-3 sm:h-4 sm:w-4" />
       <span>{item.title}</span>
