@@ -14,18 +14,18 @@ import {
 
 // ✅ Data for Surface Mining
 const surfaceMiningData = [
-  { parameter: "Carbon Emissions", today: 140, yesterday: 120 },
-  { parameter: "Fossil Fuels Used", today: 100, yesterday: 80 },
-  { parameter: "Water Consumption", today: 220, yesterday: 200 },
-  { parameter: "Transportation", today: 170, yesterday: 150 },
+  { parameter: "Carbon Emissions", "2023": 140, "2024": 120 },
+  { parameter: "Fossil Fuels Used", "2023": 100, "2024": 80 },
+  { parameter: "Water Consumption", "2023": 220, "2024": 200 },
+  { parameter: "Transportation", "2023": 170, "2024": 150 },
 ];
 
 // ✅ Data for Underground Mining
 const undergroundMiningData = [
-  { parameter: "Carbon Emissions", today: 110, yesterday: 90 },
-  { parameter: "Fossil Fuels Used", today: 85, yesterday: 70 },
-  { parameter: "Water Consumption", today: 180, yesterday: 160 },
-  { parameter: "Transportation", today: 140, yesterday: 120 },
+  { parameter: "Carbon Emissions", "2023": 110, "2024": 90 },
+  { parameter: "Fossil Fuels Used", "2023": 85, "2024": 70 },
+  { parameter: "Water Consumption", "2023": 180, "2024": 160 },
+  { parameter: "Transportation", "2023": 140, "2024": 120 },
 ];
 
 export default function Compliance() {
@@ -42,7 +42,7 @@ export default function Compliance() {
               Compliance Dashboards
             </h1>
             <p className="text-center mb-12 max-w-3xl mx-auto text-teal-600">
-              Compare environmental footprints for different operations (Today vs. Yesterday) to ensure compliance and monitor sustainability.
+              Compare environmental footprints for different operations (2023 vs. 2024) to ensure compliance and monitor sustainability improvements.
             </p>
 
             {/* ✅ Info Card */}
@@ -56,94 +56,160 @@ export default function Compliance() {
             </div>
 
             {/* ✅ Surface Mining Chart */}
-            <div className="bg-card border shadow-md rounded-xl p-6 mb-12">
-              <h2 className="text-2xl font-semibold mb-4 text-blue-400">
+            <div className="bg-card border shadow-lg rounded-2xl p-8 mb-12 border-gray-100">
+              <h2 className="text-2xl font-semibold mb-6 text-blue-600 text-center">
                 Surface Mining – Environmental Footprints
               </h2>
 
               <ResponsiveContainer width="100%" height={400}>
                 <BarChart
                   data={surfaceMiningData}
-                  margin={{ top: 20, right: 30, left: 0, bottom: 20 }}
+                  margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
                 >
                   <defs>
-                    <linearGradient id="gradYesterdaySurface" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#f87171" stopOpacity={0.9} />
-                      <stop offset="100%" stopColor="#b91c1c" stopOpacity={0.9} />
+                    <linearGradient id="grad2023Surface" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#f97316" stopOpacity={0.9} />
+                      <stop offset="100%" stopColor="#ea580c" stopOpacity={0.8} />
                     </linearGradient>
-                    <linearGradient id="gradTodaySurface" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#34d399" stopOpacity={0.9} />
-                      <stop offset="100%" stopColor="#065f46" stopOpacity={0.9} />
+                    <linearGradient id="grad2024Surface" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#10b981" stopOpacity={0.9} />
+                      <stop offset="100%" stopColor="#059669" stopOpacity={0.8} />
                     </linearGradient>
                   </defs>
 
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="parameter" tick={{ fill: "#1e3a8a", fontWeight: "600" }} />
-                  <YAxis tick={{ fill: "#065f46" }} />
-                  <Tooltip />
-                  <Legend />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" strokeWidth={0.5} />
+                  <XAxis 
+                    dataKey="parameter" 
+                    tick={{ fill: "#475569", fontWeight: "600", fontSize: 12 }} 
+                    axisLine={{ stroke: "#e2e8f0", strokeWidth: 1 }}
+                  />
+                  <YAxis 
+                    tick={{ fill: "#64748b", fontSize: 11 }} 
+                    axisLine={{ stroke: "#e2e8f0", strokeWidth: 1 }}
+                    tickLine={{ stroke: "#e2e8f0" }}
+                  />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: "white", 
+                      border: "1px solid #e2e8f0", 
+                      borderRadius: "8px",
+                      boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
+                    }}
+                  />
+                  <Legend 
+                    wrapperStyle={{ paddingTop: "20px" }}
+                    iconType="circle"
+                    iconSize={8}
+                  />
                   <Bar
-                    dataKey="yesterday"
-                    fill="url(#gradYesterdaySurface)"
-                    name="Yesterday"
-                    radius={[6, 6, 0, 0]}
+                    dataKey="2023"
+                    fill="url(#grad2023Surface)"
+                    name="2023"
+                    radius={[4, 4, 0, 0]}
+                    barSize={40}
                   >
-                    <LabelList dataKey="yesterday" position="top" fill="url(#gradYesterdaySurface)" fontWeight={700} fontSize={14} />
+                    <LabelList 
+                      dataKey="2023" 
+                      position="top" 
+                      fill="#475569" 
+                      fontWeight={600} 
+                      fontSize={12} 
+                    />
                   </Bar>
                   <Bar
-                    dataKey="today"
-                    fill="url(#gradTodaySurface)"
-                    name="Today"
-                    radius={[6, 6, 0, 0]}
+                    dataKey="2024"
+                    fill="url(#grad2024Surface)"
+                    name="2024"
+                    radius={[4, 4, 0, 0]}
+                    barSize={40}
                   >
-                    <LabelList dataKey="today" position="top" fill="url(#gradTodaySurface)" fontWeight={700} fontSize={14} />
+                    <LabelList 
+                      dataKey="2024" 
+                      position="top" 
+                      fill="#475569" 
+                      fontWeight={600} 
+                      fontSize={12} 
+                    />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
 
             {/* ✅ Underground Mining Chart */}
-            <div className="bg-card border shadow-md rounded-xl p-6">
-              <h2 className="text-2xl font-semibold mb-4 text-green-400">
+            <div className="bg-card border shadow-lg rounded-2xl p-8 border-gray-100">
+              <h2 className="text-2xl font-semibold mb-6 text-green-600 text-center">
                 Underground Mining – Environmental Footprints
               </h2>
 
               <ResponsiveContainer width="100%" height={400}>
                 <BarChart
                   data={undergroundMiningData}
-                  margin={{ top: 20, right: 30, left: 0, bottom: 20 }}
+                  margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
                 >
                   <defs>
-                    <linearGradient id="gradYesterdayUnderground" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#f97316" stopOpacity={0.9} />
-                      <stop offset="100%" stopColor="#7c2d12" stopOpacity={0.9} />
+                    <linearGradient id="grad2023Underground" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.9} />
+                      <stop offset="100%" stopColor="#7c3aed" stopOpacity={0.8} />
                     </linearGradient>
-                    <linearGradient id="gradTodayUnderground" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.9} />
-                      <stop offset="100%" stopColor="#1e3a8a" stopOpacity={0.9} />
+                    <linearGradient id="grad2024Underground" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#06b6d4" stopOpacity={0.9} />
+                      <stop offset="100%" stopColor="#0891b2" stopOpacity={0.8} />
                     </linearGradient>
                   </defs>
 
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="parameter" tick={{ fill: "#065f46", fontWeight: "600" }} />
-                  <YAxis tick={{ fill: "#065f46" }} />
-                  <Tooltip />
-                  <Legend />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" strokeWidth={0.5} />
+                  <XAxis 
+                    dataKey="parameter" 
+                    tick={{ fill: "#475569", fontWeight: "600", fontSize: 12 }} 
+                    axisLine={{ stroke: "#e2e8f0", strokeWidth: 1 }}
+                  />
+                  <YAxis 
+                    tick={{ fill: "#64748b", fontSize: 11 }} 
+                    axisLine={{ stroke: "#e2e8f0", strokeWidth: 1 }}
+                    tickLine={{ stroke: "#e2e8f0" }}
+                  />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: "white", 
+                      border: "1px solid #e2e8f0", 
+                      borderRadius: "8px",
+                      boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
+                    }}
+                  />
+                  <Legend 
+                    wrapperStyle={{ paddingTop: "20px" }}
+                    iconType="circle"
+                    iconSize={8}
+                  />
                   <Bar
-                    dataKey="yesterday"
-                    fill="url(#gradYesterdayUnderground)"
-                    name="Yesterday"
-                    radius={[6, 6, 0, 0]}
+                    dataKey="2023"
+                    fill="url(#grad2023Underground)"
+                    name="2023"
+                    radius={[4, 4, 0, 0]}
+                    barSize={40}
                   >
-                    <LabelList dataKey="yesterday" position="top" fill="url(#gradYesterdayUnderground)" fontWeight={700} fontSize={14} />
+                    <LabelList 
+                      dataKey="2023" 
+                      position="top" 
+                      fill="#475569" 
+                      fontWeight={600} 
+                      fontSize={12} 
+                    />
                   </Bar>
                   <Bar
-                    dataKey="today"
-                    fill="url(#gradTodayUnderground)"
-                    name="Today"
-                    radius={[6, 6, 0, 0]}
+                    dataKey="2024"
+                    fill="url(#grad2024Underground)"
+                    name="2024"
+                    radius={[4, 4, 0, 0]}
+                    barSize={40}
                   >
-                    <LabelList dataKey="today" position="top" fill="url(#gradTodayUnderground)" fontWeight={700} fontSize={14} />
+                    <LabelList 
+                      dataKey="2024" 
+                      position="top" 
+                      fill="#475569" 
+                      fontWeight={600} 
+                      fontSize={12} 
+                    />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>

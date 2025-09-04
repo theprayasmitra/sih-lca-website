@@ -17,7 +17,8 @@ import MLPredictor from "./pages/MLPredictor";
 import Compliance from "./pages/Compliance";
 import NotFound from "./pages/NotFound";
 
-import ChatBot from "./components/ChatBot"; 
+import ChatBot from "@/components/ChatBot";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -26,6 +27,9 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+
+
+
         <BrowserRouter>
           {/* Header */}
           <Header />
@@ -44,7 +48,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
 
-          {/* ChatBot visible on all pages */}
+          {/* Floating ChatBot visible on all pages */}
           <ChatBot />
         </BrowserRouter>
       </TooltipProvider>

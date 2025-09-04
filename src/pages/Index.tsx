@@ -24,105 +24,77 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-              <Card className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader className="text-center">
+            <div className="grid grid-cols-6 gap-4">
+              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
+                <CardHeader className="text-center pb-4">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <Settings className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>Features</CardTitle>
-                  <CardDescription>
+                  <CardTitle className="text-lg mb-2">Features</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
                     Explore our AI-powered sustainability features
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="text-center">
-                  <Link to="/features">
-                    <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
-                      Learn More
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
               </Card>
 
-              <Card className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader className="text-center">
+              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
+                <CardHeader className="text-center pb-4">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <BarChart3 className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>Process</CardTitle>
-                  <CardDescription>
+                  <CardTitle className="text-lg mb-2">Process</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
                     Understand our streamlined workflow
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="text-center">
-                  <Link to="/process">
-                    <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
-                      Learn More
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
               </Card>
 
-              <Card className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader className="text-center">
+              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
+                <CardHeader className="text-center pb-4">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <Lightbulb className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>Insights</CardTitle>
-                  <CardDescription>
+                  <CardTitle className="text-lg mb-2">Insights</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
                     Get AI-powered sustainability insights
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="text-center">
-                  <Link to="/insights">
-                    <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
-                      Learn More
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
               </Card>
 
-              <Card className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader className="text-center">
+              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
+                <CardHeader className="text-center pb-4">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <FileText className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>Reports</CardTitle>
-                  <CardDescription>
+                  <CardTitle className="text-lg mb-2">Reports</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
                     Generate comprehensive sustainability reports
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="text-center">
-                  <Link to="/reports">
-                    <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
-                      Learn More
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
               </Card>
 
-              <Card className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader className="text-center">
+              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
+                <CardHeader className="text-center pb-4">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <BookOpen className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>Standards</CardTitle>
-                  <CardDescription>
+                  <CardTitle className="text-lg mb-2">Standards</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
                     Access industry standards and compliance guidelines
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="text-center">
-                  <Link to="/standards">
-                    <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
-                      Learn More
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
+              </Card>
+
+              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
+                <CardHeader className="text-center pb-4">
+                  <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <BookOpen className="h-6 w-6 text-primary" />
+                  </div>
+                  <CardTitle className="text-lg mb-2">Compliance</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
+                    Monitor environmental impact and sustainability metrics
+                  </CardDescription>
+                </CardHeader>
               </Card>
             </div>
           </div>
