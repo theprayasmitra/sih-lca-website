@@ -7,10 +7,6 @@ Serves the pickle model for real predictions
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import List, Optional
-import joblib
-import pandas as pd
-import numpy as np
 from datetime import datetime
 import os
 import sys
