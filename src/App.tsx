@@ -11,11 +11,12 @@ import Features from "./pages/Features";
 import Process from "./pages/Process";
 import Insights from "./pages/Insights";
 import Reports from "./pages/Reports";
-import Standards from "./pages/Standards";
+import Standards from "./pages/Standards"; 
 import Compliance from "./pages/Compliance";
 import NotFound from "./pages/NotFound";
 
-import ChatBot from "./components/ChatBot"; 
+import ChatBot from "@/components/ChatBot"; // ✅ Floating ChatBot
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -24,6 +25,9 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+
+
+
         <BrowserRouter>
           {/* Header */}
           <Header />
@@ -35,12 +39,12 @@ const App = () => (
             <Route path="/process" element={<Process />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/reports" element={<Reports />} />
-            <Route path="/standards" element={<Standards />} />
+            <Route path="/standards" element={<Standards />} /> 
             <Route path="/compliance" element={<Compliance />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
 
-          {/* ChatBot visible on all pages */}
+          {/* Floating ChatBot visible on all pages */}
           <ChatBot />
         </BrowserRouter>
       </TooltipProvider>
