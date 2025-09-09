@@ -53,7 +53,7 @@ export function ProcessSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
           {steps.map((step, index) => (
             <div key={index} className="relative">
-              <Card className={`${step.color} border-2 hover:shadow-medium transition-smooth hover:-translate-y-1`}>
+              <Card className={`${step.color} border-2 hover:shadow-medium transition-smooth hover:-translate-y-1 h-64`}>
                 <CardHeader className="p-4 sm:p-6">
                   <div className="flex items-center justify-between">
                     <div className="text-xl sm:text-2xl font-bold text-muted-foreground/50">
@@ -81,12 +81,6 @@ export function ProcessSection() {
           ))}
         </div>
 
-        <div className="text-center mt-8 sm:mt-12">
-          <Button variant="cta" size="lg" className="group w-full sm:w-auto">
-            Start Your Assessment
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </Button>
-        </div>
       </div>
     </section>
   );
