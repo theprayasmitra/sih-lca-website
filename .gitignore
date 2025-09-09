@@ -39,3 +39,5 @@ src/ml/dist/
 src/ml/*.egg-info/
 src/ml/.mypy_cache/
 src/ml/.ruff_cache/
+.env
+chatbot.env
