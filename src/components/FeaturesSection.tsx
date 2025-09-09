@@ -42,34 +42,34 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-24 px-4">
+    <section id="features" className="py-16 sm:py-20 lg:py-24 px-4">
       <div className="container mx-auto max-w-7xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-5xl font-bold mb-4">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-3 sm:mb-4">
             Intelligent Features for{" "}
             <span className="bg-gradient-secondary bg-clip-text text-transparent">
               Circular Excellence
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto">
             Our platform combines cutting-edge AI with deep metallurgy expertise 
             to deliver unprecedented insights into sustainable manufacturing.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {features.map((feature, index) => (
             <Card key={index} className="bg-gradient-card border-0 shadow-soft hover:shadow-medium transition-smooth hover:-translate-y-1">
-              <CardHeader>
+              <CardHeader className="p-4 sm:p-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-muted rounded-lg">
-                    <feature.icon className={`h-6 w-6 ${feature.color}`} />
+                    <feature.icon className={`h-5 w-5 sm:h-6 sm:w-6 ${feature.color}`} />
                   </div>
-                  <CardTitle className="text-lg">{feature.title}</CardTitle>
+                  <CardTitle className="text-base sm:text-lg">{feature.title}</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base leading-relaxed">
+              <CardContent className="p-4 sm:p-6 pt-0">
+                <CardDescription className="text-sm sm:text-base leading-relaxed">
                   {feature.description}
                 </CardDescription>
               </CardContent>

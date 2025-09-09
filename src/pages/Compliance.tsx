@@ -38,30 +38,30 @@ export default function Compliance() {
             <Breadcrumb currentPage="Compliance" />
 
             {/* Page Title */}
-            <h1 className="text-3xl lg:text-4xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-400">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-400">
               Compliance Dashboards
             </h1>
-            <p className="text-center mb-12 max-w-3xl mx-auto text-teal-600">
+            <p className="text-center mb-8 sm:mb-12 max-w-3xl mx-auto text-teal-600 text-sm sm:text-base">
               Compare environmental footprints for different operations (2023 vs. 2024) to ensure compliance and monitor sustainability improvements.
             </p>
 
             {/* ✅ Info Card */}
-            <div className="bg-card shadow-md rounded-2xl p-6 mb-10 border border-teal-200">
-              <h2 className="text-xl font-semibold mb-4 text-teal-500">
+            <div className="bg-card shadow-md rounded-2xl p-4 sm:p-6 mb-8 sm:mb-10 border border-teal-200">
+              <h2 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 text-teal-500">
                 Why Compliance Matters
               </h2>
-              <p className="text-teal-700 leading-relaxed">
+              <p className="text-sm sm:text-base text-teal-700 leading-relaxed">
                 Compliance ensures adherence to laws and standards while promoting sustainability, reducing risks, and building trust with stakeholders.
               </p>
             </div>
 
             {/* ✅ Surface Mining Chart */}
-            <div className="bg-card border shadow-lg rounded-2xl p-8 mb-12 border-gray-100">
-              <h2 className="text-2xl font-semibold mb-6 text-blue-600 text-center">
+            <div className="bg-card border shadow-lg rounded-2xl p-4 sm:p-8 mb-8 sm:mb-12 border-gray-100">
+              <h2 className="text-lg sm:text-2xl font-semibold mb-4 sm:mb-6 text-blue-600 text-center">
                 Surface Mining – Environmental Footprints
               </h2>
 
-              <ResponsiveContainer width="100%" height={400}>
+              <ResponsiveContainer width="100%" height={300}>
                 <BarChart
                   data={surfaceMiningData}
                   margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
@@ -136,12 +136,12 @@ export default function Compliance() {
             </div>
 
             {/* ✅ Underground Mining Chart */}
-            <div className="bg-card border shadow-lg rounded-2xl p-8 border-gray-100">
-              <h2 className="text-2xl font-semibold mb-6 text-green-600 text-center">
+            <div className="bg-card border shadow-lg rounded-2xl p-4 sm:p-8 border-gray-100">
+              <h2 className="text-lg sm:text-2xl font-semibold mb-4 sm:mb-6 text-green-600 text-center">
                 Underground Mining – Environmental Footprints
               </h2>
 
-              <ResponsiveContainer width="100%" height={400}>
+              <ResponsiveContainer width="100%" height={300}>
                 <BarChart
                   data={undergroundMiningData}
                   margin={{ top: 20, right: 30, left: 20, bottom: 20 }}

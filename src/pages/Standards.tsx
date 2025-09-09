@@ -84,24 +84,24 @@ export default function Standards() {
             <Breadcrumb currentPage="Standards" />
 
             {/* Page Heading */}
-            <h1 className="text-3xl lg:text-4xl font-bold mb-4 text-center">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 text-center">
               <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Government & International Standards
               </span>
             </h1>
-            <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-muted-foreground text-center mb-8 sm:mb-12 max-w-3xl mx-auto">
               Explore key benchmarks and policies shaping sustainable practices in
               mining and metallurgy industries across the globe.
             </p>
 
             {/* Grouped Standards */}
-            <div className="space-y-16">
+            <div className="space-y-12 sm:space-y-16">
               {Object.entries(standards).map(([region, items]) => (
                 <div key={region}>
-                  <h2 className="text-2xl font-semibold mb-8 text-foreground border-b pb-2 border-border">
+                  <h2 className="text-xl sm:text-2xl font-semibold mb-6 sm:mb-8 text-foreground border-b pb-2 border-border">
                     {region}
                   </h2>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                     {items.map((standard, index) => (
                       <a
                         key={index}
@@ -110,14 +110,14 @@ export default function Standards() {
                         rel="noopener noreferrer"
                       >
                         <Card className="h-full bg-background border shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                          <CardHeader className="flex flex-row items-center justify-between">
-                            <CardTitle className="text-lg flex items-center gap-2">
+                          <CardHeader className="flex flex-row items-center justify-between p-4 sm:p-6">
+                            <CardTitle className="text-base sm:text-lg flex items-center gap-2">
                               {standard.title}
                               <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
                             </CardTitle>
                           </CardHeader>
-                          <CardContent>
-                            <p className="text-muted-foreground leading-relaxed">
+                          <CardContent className="p-4 sm:p-6 pt-0">
+                            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                               {standard.description}
                             </p>
                           </CardContent>
