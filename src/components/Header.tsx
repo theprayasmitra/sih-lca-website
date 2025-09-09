@@ -96,16 +96,6 @@ export function Header() {
   >
     Standards
   </Link>
-  <Link 
-  to="/compliance" 
-  className={`transition-smooth ${
-    isActive('/compliance') 
-      ? 'text-foreground font-medium' 
-      : 'text-muted-foreground hover:text-foreground'
-  }`}
->
-  Compliance
-</Link>
 
         </nav>
 
@@ -173,16 +163,17 @@ export function Header() {
             >
               Reports
             </Link>
-            <Link
-  to="/compliance"
-  className={`${
-    location.pathname === "/compliance"
-      ? "text-primary font-semibold"
-      : "text-muted-foreground"
-  } hover:text-foreground transition-colors`}
->
-  Compliance
-</Link>
+            <Link 
+              to="/standards" 
+              className={`block py-3 px-4 rounded-lg transition-smooth ${
+                isActive('/standards') 
+                  ? 'bg-primary/10 text-primary font-medium' 
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+              }`}
+              onClick={closeMobileMenu}
+            >
+              Standards
+            </Link>
 
           </nav>
         </div>

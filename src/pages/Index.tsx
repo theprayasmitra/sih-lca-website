@@ -24,7 +24,7 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-6 gap-4">
+            <div className="grid grid-cols-5 gap-4">
               <Card className="group hover:shadow-lg transition-all duration-300 h-52">
                 <CardHeader className="text-center pb-4">
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -81,18 +81,6 @@ const Index = () => {
                   <CardTitle className="text-lg mb-2">Standards</CardTitle>
                   <CardDescription className="text-sm leading-relaxed">
                     Access industry standards and compliance guidelines
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card className="group hover:shadow-lg transition-all duration-300 h-52">
-                <CardHeader className="text-center pb-4">
-                  <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                    <BookOpen className="h-6 w-6 text-primary" />
-                  </div>
-                  <CardTitle className="text-lg mb-2">Compliance</CardTitle>
-                  <CardDescription className="text-sm leading-relaxed">
-                    Monitor environmental impact and sustainability metrics
                   </CardDescription>
                 </CardHeader>
               </Card>
