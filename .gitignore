@@ -41,3 +41,4 @@ src/ml/.mypy_cache/
 src/ml/.ruff_cache/
 .env
 chatbot.env
+.env
